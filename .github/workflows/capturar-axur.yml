@@ -31,7 +31,7 @@ jobs:
               page.goto('https://www.axur.com/pt-br/', wait_until='domcontentloaded', timeout=90000)
               page.wait_for_timeout(6000)
               try:
-                  page.get_by_role('button', name='Rejeitar').click(timeout=4000)
+                  page.get_by_role('button', name='Recusar').click(timeout=4000)
               except Exception:
                   pass
               page.wait_for_timeout(2500)

@@ -12,6 +12,8 @@
 
 > 🏆 **Resultado: `[✅] Resposta submetida com sucesso!`** — a mensagem final do script, aceita pela API de submissão do desafio.
 
+**Repositório:** [github.com/tsmarcio/axur_desafio_scraping](https://github.com/tsmarcio/axur_desafio_scraping)
+
 ## 🛠️ Ferramentas
 
 - Python · requests · BeautifulSoup4

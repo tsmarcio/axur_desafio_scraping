@@ -14,7 +14,7 @@ O desafio, realizado em **maio de 2025**, foi **concluído com sucesso**: o scri
 
 ## Estado atual do repositório
 
-Este repositório é a vitrine pública do desafio, organizada para recrutadores e para estudo:
+Este repositório (**`axur_desafio_scraping`** — [github.com/tsmarcio/axur_desafio_scraping](https://github.com/tsmarcio/axur_desafio_scraping)) é a vitrine pública do desafio, organizada para recrutadores e para estudo:
 
 | Arquivo/pasta | O que é |
 |---|---|

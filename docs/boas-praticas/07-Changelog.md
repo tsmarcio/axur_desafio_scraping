@@ -27,3 +27,4 @@
 - Adicionados em `imagens/` três prints reais do site oficial [axur.com/pt-br](https://www.axur.com/pt-br/) (`tela-axur-oficial-1.png`, `tela-axur-oficial-2.png` e `tela-axur-oficial-3.png`: página inicial, seção de soluções e "Veja em ação"), embutidos no README na seção da empresa, no lugar da recriação ilustrativa da tela da empresa. Só a tela da plataforma do desafio continua ilustrativa.
 - Registrado no README e nestas boas práticas o contexto confirmado pelo autor: o processo seletivo foi conduzido a partir de Boston, nos Estados Unidos, e o desafio foi concluído com sucesso.
 - Removida a automação temporária usada só para capturar os prints; o repositório fica apenas com o projeto e sua documentação.
+- Projeto renomeado para **`axur_desafio_scraping`** ([github.com/tsmarcio/axur_desafio_scraping](https://github.com/tsmarcio/axur_desafio_scraping)), deixando a empresa do desafio evidente já no nome do repositório.

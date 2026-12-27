@@ -2,13 +2,20 @@
 
 Script Python desenvolvido para um desafio de avaliação técnica da Axur, focado em visão computacional e integração de APIs: extrai uma imagem de uma página web, envia para um modelo de IA gerar uma legenda detalhada e submete a resposta à plataforma de avaliação.
 
+## 🛠️ Ferramentas
+- requests
+- BeautifulSoup4
+- API de IA de análise de imagem (Florence-2)
+- venv/pip
+
+## 💻 Linguagens usadas
+- Python
+- JSON
+
 ## Fluxo
 1. **Scraping** — acessa a URL do desafio e extrai a imagem em Base64 (`BeautifulSoup4`).
 2. **IA** — envia a imagem à API de inferência (modelo `microsoft-florence-2-large`, instrução `<DETAILED_CAPTION>`).
 3. **Submissão** — posta a resposta gerada na plataforma de avaliação.
-
-## Tecnologias
-Python 3 · requests · BeautifulSoup4 · base64 · json
 
 ## Como executar
 ```bash

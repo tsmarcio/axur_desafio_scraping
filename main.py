@@ -1,11 +1,31 @@
+"""
+Desafio técnico internacional — Axur (cibersegurança externa global)
+=====================================================================
+1. Faz scraping da página do desafio e extrai a imagem embutida em Base64.
+2. Envia a imagem ao modelo de visão microsoft-florence-2-large
+   (instrução <DETAILED_CAPTION>) para gerar a descrição detalhada.
+3. Submete a resposta à API da plataforma de avaliação.
+
+Resultado: concluído com sucesso — "[✅] Resposta submetida com sucesso!"
+
+Segurança: o token NÃO fica no código. Defina as variáveis de ambiente:
+    AXUR_TOKEN       token Bearer da plataforma de avaliação
+    AXUR_SCRAPE_URL  URL pessoal da página do desafio (opcional)
+"""
+
+import os
+
 import requests
 from bs4 import BeautifulSoup
 import base64
 import json
 
-TOKEN = "escreva o token aqui"
+TOKEN = os.environ.get("AXUR_TOKEN", "")
 
-SCRAPE_URL = "https://intern.aiaxuropenings.com/scrape/6d86a3c6-1982-4df7-9c23-fad25aa6aeb6"
+SCRAPE_URL = os.environ.get(
+    "AXUR_SCRAPE_URL",
+    "https://intern.aiaxuropenings.com/scrape/SEU_ID_DO_DESAFIO",
+)
 INFERENCIA_URL = "https://intern.aiaxuropenings.com/v1/chat/completions"
 SUBMISSAO_URL = "https://intern.aiaxuropenings.com/api/submit-response"
 
@@ -16,7 +36,7 @@ HEADERS = {
 
 def get_image_bytes():
     print("[INFO] Fazendo scraping da página...")
-    response = requests.get(SCRAPE_URL)
+    response = requests.get(SCRAPE_URL, timeout=30)
     if response.status_code != 200:
         raise Exception(f"[ERRO] Falha ao acessar página: {response.status_code}")
 
@@ -60,7 +80,7 @@ def send_image_to_model(image_bytes):
         ]
     }
 
-    response = requests.post(INFERENCIA_URL, headers=HEADERS, json=payload)
+    response = requests.post(INFERENCIA_URL, headers=HEADERS, json=payload, timeout=120)
     if response.status_code != 200:
         print(f"[ERRO] Falha na chamada da API. Status: {response.status_code}. Resposta: {response.text}")
         raise Exception("Erro ao enviar imagem ao modelo.")
@@ -70,7 +90,7 @@ def send_image_to_model(image_bytes):
 
 def submit_response(response_json):
     print("[INFO] Submetendo a resposta...")
-    response = requests.post(SUBMISSAO_URL, headers=HEADERS, json=response_json)
+    response = requests.post(SUBMISSAO_URL, headers=HEADERS, json=response_json, timeout=30)
     if response.status_code == 200:
         print("[✅] Resposta submetida com sucesso!")
         print("👉 Pressione F5 na plataforma para visualizar.")
@@ -80,6 +100,8 @@ def submit_response(response_json):
 
 if __name__ == "__main__":
     print("--- Iniciando o desafio de avaliação técnica ---")
+    if not TOKEN:
+        raise SystemExit("[ERRO] Defina a variável de ambiente AXUR_TOKEN antes de executar.")
     try:
         img_bytes = get_image_bytes()
         model_response = send_image_to_model(img_bytes)

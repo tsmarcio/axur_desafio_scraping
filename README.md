@@ -30,11 +30,19 @@
 
 A **Axur** é uma empresa global de **cibersegurança externa**, com operação nos **Estados Unidos**, especializada em proteger marcas na internet: monitora a web aberta, a deep web e a dark web para detectar sites falsos, perfis fraudulentos, vazamentos de dados e outras ameaças digitais — e derrubar esse conteúdo (takedown) antes que ele prejudique empresas e clientes.
 
-![Recriação ilustrativa da tela da empresa Axur](imagens/tela-empresa-axur.svg)
+![Print do site oficial da Axur — página inicial, Cibersegurança Externa Avançada](imagens/tela-axur-oficial-1.png)
 
-*Recriação ilustrativa da página da empresa, feita para esta vitrine (não é um print oficial).*
+*Print do site oficial [axur.com/pt-br](https://www.axur.com/pt-br/) — página inicial: "Cibersegurança Externa Avançada", soluções com IA para proteger empresas de ameaças fora do perímetro.*
 
-Foi para o processo seletivo dessa empresa que este desafio foi desenvolvido, em **maio de 2025** — um teste prático, com prazo e plataforma própria de avaliação, no padrão de um processo internacional.
+![Print do site oficial da Axur — soluções, do takedown agêntico à inteligência de ameaças](imagens/tela-axur-oficial-2.png)
+
+*Print do site oficial [axur.com/pt-br](https://www.axur.com/pt-br/) — seção de soluções: "Do takedown agêntico à inteligência avançada de ameaças".*
+
+![Print do site oficial da Axur — Veja em ação, resultados dos clientes](imagens/tela-axur-oficial-3.png)
+
+*Print do site oficial [axur.com/pt-br](https://www.axur.com/pt-br/) — "Veja em ação": 49x de retorno sobre o investimento com takedowns automatizados e 96% dos clientes renovando com a Axur.*
+
+Foi para o processo seletivo dessa empresa que este desafio foi desenvolvido, em **maio de 2025** — um teste prático, com prazo e plataforma própria de avaliação, no padrão de um processo internacional. **O processo seletivo foi conduzido a partir de Boston, nos Estados Unidos, e o desafio foi concluído com sucesso.**
 
 ## O desafio
 
@@ -133,7 +141,7 @@ python main.py
 |---|---|
 | `main.py` | O script completo do desafio (scraping → IA → submissão) |
 | `image.jpeg` | Imagem real extraída da página durante o desafio |
-| `imagens/` | Capa, telas ilustrativas, fluxo e terminal desta vitrine |
+| `imagens/` | Prints do site oficial da Axur, capa, tela ilustrativa do desafio, fluxo e terminal desta vitrine |
 | `requirements.txt` | Dependências (`requests`, `beautifulsoup4`) |
 | `docs/boas-praticas/` | Documentação de boas práticas do projeto |
 

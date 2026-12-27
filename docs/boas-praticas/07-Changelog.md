@@ -21,3 +21,9 @@
 ## 27 de dezembro de 2026 — Revisão das boas práticas
 
 - Os 9 documentos de `docs/boas-praticas/` revisados e expandidos para refletir o estado real atual: estrutura com `imagens/`, código sanitizado com variáveis de ambiente, resultado concluído com sucesso, verificações efetivamente feitas e o estado de segurança atual (nenhum token exposto; o token original já expirou).
+
+## 27 de dezembro de 2026 — Prints do site oficial e contexto de Boston
+
+- Adicionados em `imagens/` três prints reais do site oficial [axur.com/pt-br](https://www.axur.com/pt-br/) (`tela-axur-oficial-1.png`, `tela-axur-oficial-2.png` e `tela-axur-oficial-3.png`: página inicial, seção de soluções e "Veja em ação"), embutidos no README na seção da empresa, no lugar da recriação ilustrativa da tela da empresa. Só a tela da plataforma do desafio continua ilustrativa.
+- Registrado no README e nestas boas práticas o contexto confirmado pelo autor: o processo seletivo foi conduzido a partir de Boston, nos Estados Unidos, e o desafio foi concluído com sucesso.
+- Removida a automação temporária usada só para capturar os prints; o repositório fica apenas com o projeto e sua documentação.

@@ -1,8 +1,36 @@
-# Desafio de scraping e análise de imagem com IA (Axur) — Visão geral
+# Desafio Axur — Scraping e análise de imagem com IA — Visão geral
 
-Script Python de um desafio de avaliação técnica da Axur: acessa uma página web, extrai uma imagem codificada em Base64, envia a imagem a um modelo de IA de visão (microsoft-florence-2-large) para gerar legenda detalhada e submete a resposta à plataforma de avaliação. É um exercício pontual, não um sistema em produção.
+## O que é
+
+Script em Python desenvolvido para um desafio de avaliação técnica da **Axur**, empresa global de cibersegurança externa com operação nos Estados Unidos, especializada em proteger marcas na internet contra sites falsos, perfis fraudulentos, vazamentos de dados e outras ameaças digitais.
+
+O desafio, realizado em **maio de 2025**, foi **concluído com sucesso**: o script extrai uma imagem embutida em Base64 dentro de uma página web da plataforma de avaliação, envia a imagem a um modelo de inteligência artificial de visão para gerar uma descrição detalhada e submete a resposta de volta à plataforma pela API oficial do desafio, recebendo a confirmação `[✅] Resposta submetida com sucesso!`.
+
+## Como funciona em resumo
+
+1. **Extrair** — requisição HTTP à página do desafio e parse do HTML com BeautifulSoup para localizar a imagem, que não era um arquivo comum: estava embutida no HTML como texto em Base64 (`data:image/jpeg;base64,...`), sem URL própria. O script valida o formato, remove o prefixo e decodifica o conteúdo para bytes.
+2. **Descrever** — a imagem é recodificada em Base64 e enviada ao modelo de visão **microsoft-florence-2-large** em um payload multimodal no formato `chat/completions` (bloco `image_url` + bloco `text` com a instrução `<DETAILED_CAPTION>`), com autenticação Bearer.
+3. **Submeter** — o JSON retornado pelo modelo é postado no endpoint de submissão da plataforma, com o mesmo token, e o resultado é confirmado pelo status HTTP e pelos logs de cada etapa (`[INFO]` / `[ERRO]`).
+
+## Estado atual do repositório
+
+Este repositório é a vitrine pública do desafio, organizada para recrutadores e para estudo:
+
+| Arquivo/pasta | O que é |
+|---|---|
+| `README.md` | Apresentação completa: a empresa, o desafio, o esforço passo a passo e o resultado |
+| `main.py` | O script completo do desafio (scraping → IA → submissão), com token lido de variável de ambiente |
+| `image.jpeg` | Imagem real extraída pelo scraping durante o desafio |
+| `imagens/` | Capa, telas ilustrativas da empresa e da plataforma, diagrama de fluxo e terminal de sucesso (SVG) |
+| `requirements.txt` | Dependências (`requests`, `beautifulsoup4`) |
+| `docs/boas-praticas/` | Esta documentação de boas práticas (9 documentos) |
+
+As telas em `imagens/` são **recriações ilustrativas** feitas para a vitrine, rotuladas como tal no README — não são prints oficiais. A única imagem real do desafio é a `image.jpeg`.
+
+É um exercício de avaliação pontual, já concluído — não é um sistema em produção nem um serviço em operação contínua.
 
 ## Documentos desta pasta
+
 - [Requisitos](01-Requisitos.md)
 - [Arquitetura](02-Arquitetura.md)
 - [Instalação e configuração](03-Instalacao-e-Configuracao.md)
@@ -11,3 +39,5 @@ Script Python de um desafio de avaliação técnica da Axur: acessa uma página 
 - [Segurança e privacidade](06-Seguranca-e-Privacidade.md)
 - [Changelog](07-Changelog.md)
 - [Operação e suporte](08-Operacao-e-Suporte.md)
+
+Cada documento é completo e independente: pode ser lido sozinho, sem depender dos outros.
